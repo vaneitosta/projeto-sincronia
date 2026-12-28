@@ -1,0 +1,21 @@
+name: SINCRONIA RC2 — regression
+on:
+  push:
+    branches: [sincronia-validacao-rc2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Run regression (no deployment)
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/sincronia-server.log 2>&1 &
+          node .github/rc2-regression.cjs
