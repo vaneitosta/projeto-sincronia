@@ -1,10 +1,10 @@
 # SINCRONIA
 
-Site estático de mensagens para reflexão, com 100 mensagens locais, 12 atmosferas mensais e três temas adicionais.
+Site estático de mensagens para reflexão, com 200 mensagens locais, 12 atmosferas mensais e três temas adicionais.
 
 Site oficial: https://vaneitosta.github.io/projeto-sincronia/
 
-## Estado atual — 28/10/2026
+## Estado atual — 28/12/2026 (RC2 candidata)
 
 - Tela principal dedicada à mensagem; controles de configurações, temas, som e informações no cabeçalho.
 - Cartões JPEG gerados no aparelho, em três formatos, com download e duas modalidades de compartilhamento.
