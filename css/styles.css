@@ -632,3 +632,13 @@ button:focus:not(:focus-visible) { outline: none; }
   .message-actions > button:focus-visible,
   .corner-tools .corner-action:focus-visible { outline-color: Highlight; }
 }
+
+/* Alinhamento do atalho de som no desktop; mobile e véu preservados. */
+@media (min-width: 40.0625rem) {
+  .corner-tools #quick-sound.corner-action {
+    width: max-content;
+    min-inline-size: max(44px, 5.5rem);
+    padding-inline: .5rem;
+  }
+  .corner-tools #quick-sound.corner-action span { white-space: nowrap; }
+}
