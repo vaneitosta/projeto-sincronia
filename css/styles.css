@@ -642,3 +642,60 @@ button:focus:not(:focus-visible) { outline: none; }
   }
   .corner-tools #quick-sound.corner-action span { white-space: nowrap; }
 }
+
+/* AION / SINCRONIA — RC2: palco contemplativo (Gemini + Stitch; integração ChatGPT).
+   Contraste concentrado nas superfícies de conteúdo, sem blur nem novos ativos. */
+.wallpaper::after {
+  background: radial-gradient(ellipse at 50% 42%, #ffffff8c 0%, #ffffff59 48%, #ffffff2e 100%);
+}
+.message-stage {
+  min-height: 0;
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3.6vw, 3rem);
+  background: rgba(255,255,255,.92);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 1.35rem;
+}
+.corner-tools {
+  padding: .15rem .25rem;
+  border-radius: .85rem;
+  background: rgba(255,255,255,.94);
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+}
+.message-stage h1 { font-size: clamp(1.7rem, 4.5vw, 3.6rem); letter-spacing: .09em; }
+.message-stage .subtitle { max-width: 38ch; margin-inline: auto; }
+#message {
+  font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.4rem);
+  line-height: 1.5;
+  max-width: 32ch;
+  margin: clamp(1.5rem, 4vh, 2.6rem) auto 1.6rem;
+  min-height: 3em;
+}
+.message-actions { gap: clamp(.25rem, 1.2vw, .85rem); }
+.aion-signature { font-size: .72rem; letter-spacing: .08em; color: var(--ink); margin: .75rem 0 0; }
+.manual-copy, noscript p { background: var(--bg); color: var(--ink); padding: .75rem; border-radius: .75rem; }
+@media (max-width: 40rem) {
+  .message-stage { padding: clamp(.75rem, 3.2vw, 1.15rem); border-radius: 1rem; }
+  .message-stage h1 { font-size: clamp(1.65rem, 5vw, 2.3rem); letter-spacing: .06em; }
+  .message-actions { gap: .25rem; }
+  #receive { min-width: 0; width: min(100%, 18rem); padding-inline: .85rem; }
+}
+:root[data-quality="economy"] .message-stage,
+:root[data-quality="economy"] .corner-tools,
+:root[data-wallpaper="off"] .message-stage,
+:root[data-wallpaper="off"] .corner-tools,
+:root.high-contrast .message-stage,
+:root.high-contrast .corner-tools,
+:root.decoration-off .message-stage,
+:root.decoration-off .corner-tools { background: var(--bg); }
+:root.high-contrast .message-stage { border-color: currentColor; }
+@media (prefers-contrast: more), (forced-colors: active) {
+  .message-stage, .corner-tools { background: var(--bg); }
+  .message-stage { border-color: currentColor; }
+}
+@media (forced-colors: active) {
+  .message-stage, .corner-tools { background: Canvas; color: CanvasText; }
+}
