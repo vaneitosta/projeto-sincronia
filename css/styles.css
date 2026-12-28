@@ -591,3 +591,54 @@ button:focus:not(:focus-visible) { outline: none; }
 
 /* Mantém inerte o SVG antigo em abas abertas antes desta revisão. */
 .atmosphere-art { display: none !important; }
+
+/* AION / SINCRONIA — refinamento candidato (28/12/2026).
+   Direção: Stitch; integração nativa: ChatGPT. Preserva os temas e os controles existentes. */
+.wallpaper::after {
+  /* Véu sem filtro de desfoque; o último stop mantém contraste mesmo sobre preto. */
+  background: radial-gradient(ellipse at 50% 38%,
+    #fffffff0 0%, #ffffffe0 48%, #ffffffcf 72%, #ffffffc7 100%);
+}
+.corner-tools {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.corner-tools .corner-action {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  flex: 0 0 auto;
+  font-size: .75rem;
+}
+.message-actions > button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+}
+.message-actions > button:focus-visible,
+.corner-tools .corner-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 40rem) {
+  .corner-tools .corner-action {
+    width: clamp(44px, 11vw, 3.5rem);
+    min-height: 44px;
+    padding: .4rem;
+  }
+}
+@media (max-width: 240px) {
+  body { padding-top: max(10rem, calc(env(safe-area-inset-top) + 9rem)); }
+}
+@media (forced-colors: active) {
+  .message-actions > button:focus-visible,
+  .corner-tools .corner-action:focus-visible { outline-color: Highlight; }
+}
+
+/* Alinhamento do atalho de som no desktop; mobile e véu preservados. */
+@media (min-width: 40.0625rem) {
+  .corner-tools #quick-sound.corner-action {
+    width: max-content;
+    min-inline-size: max(44px, 5.5rem);
+    padding-inline: .5rem;
+  }
+  .corner-tools #quick-sound.corner-action span { white-space: nowrap; }
+}
