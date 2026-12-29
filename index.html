@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-quality="economy">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://docs.google.com/forms/; worker-src 'none'; manifest-src 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f3">
@@ -30,6 +30,18 @@
   <link rel="stylesheet" href="css/styles.css?v=20261228-refinamento-rc1a">
   <script src="js/main.js?v=20261028-sincronizacao" defer></script>
   <script src="js/cards.js?v=20261028-sincronizacao" defer></script>
+  <script src="js/opinion.js?v=1" defer></script>
+  <style>
+    #opinion-open { font-size:.94rem; margin:.3rem auto 0; min-height:44px; }
+    #opinion-open[hidden], #opinion-dialog [hidden] {display:none}
+    #opinion-dialog {width:min(42rem,96vw);max-width:96vw;padding:.75rem;border:0;border-radius:1.25rem;background:var(--bg);color:var(--ink);max-height:94vh;max-height:94dvh;overflow:auto}
+    #opinion-dialog::backdrop {background:rgba(19,17,30,.58)}
+    #opinion-dialog header {display:flex;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+    #opinion-dialog a {color:inherit;font-size:.92rem;padding:.5rem}
+    #opinion-close {margin:0;min-height:44px;width:auto;padding:.5rem 1rem}
+    #opinion-frame {display:block;width:100%;height:calc(92vh - 5rem);height:calc(92dvh - 5rem);max-height:54rem;border:0;border-radius:.8rem;background:white}
+    body:has(#opinion-dialog[open]) {overflow:hidden}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Pular para o conteúdo principal</a>
@@ -50,6 +62,7 @@
       <button id="share" class="secondary" type="button" aria-label="Compartilhar mensagem" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg><span>Compartilhar</span></button>
       <button id="create-card" class="secondary" type="button" aria-label="Criar cartão da mensagem para redes sociais" aria-expanded="false" aria-controls="card-panel" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Cartão</span></button>
     </div>
+    <button type="button" hidden class="secondary" id="opinion-open" aria-haspopup="dialog" aria-controls="opinion-dialog" aria-description="Abre o Google Formulários nesta página">Dar minha opinião</button>
     <p id="action-status" class="action-status" role="status" aria-live="polite" aria-atomic="true"></p>
     </section>
     </div>
@@ -173,6 +186,7 @@
 <section class="information-settings" aria-labelledby="information-title"><h3 id="information-title">Sobre o Sincronia</h3>    <p class="footer-signature">Um instante para você.</p><p>Mensagens para reflexão e acolhimento. Não são previsões, instruções pessoais ou substituto de apoio profissional. Se você estiver em perigo imediato, procure um serviço de emergência. No Brasil, o CVV atende pelo 188.</p><p class="official-site">Site oficial: <a href="https://vaneitosta.github.io/projeto-sincronia/">vaneitosta.github.io/projeto-sincronia</a><br>Gratuito. Não pedimos login, senhas ou pagamentos.</p></section>
         <section class="privacy-settings" aria-labelledby="privacy-title">
           <h3 id="privacy-title">Sua privacidade</h3>
+          <p>“Dar minha opinião” carrega o Google Formulários. As respostas ficam na conta do projeto e não são publicadas. Não coletamos e-mails pelo formulário. Evite dados pessoais. O Google aplica sua própria política de privacidade.</p>
           <p>As mensagens são escolhidas no seu aparelho. O Sincronia não pede cadastro, não usa microfone e não instala cookies de rastreamento.</p>
           <p>Salvamos apenas suas preferências neste navegador. Ao restaurar as configurações, essas preferências salvas são apagadas.</p>
           <p>Ao compartilhar, o aplicativo escolhido recebe a mensagem e o link do site. A hospedagem e esses aplicativos têm suas próprias políticas de privacidade.</p>
@@ -194,5 +208,13 @@
     </div>
 
   </main>
+  <dialog id="opinion-dialog" aria-label="Sua opinião sobre o Sincronia">
+    <header>
+      <a id="opinion-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdFK1w8sL3CMdOgp7zs6mYkRDyQVXAa6yYBtDifU4kK2oH0Rw/viewform" target="_blank" rel="noopener noreferrer">Abrir em outra aba</a>
+      <button type="button" id="opinion-close" autofocus>Fechar</button>
+    </header>
+    <p id="opinion-offline" role="status" hidden>Para enviar sua opinião, conecte-se à internet.</p>
+    <iframe id="opinion-frame" referrerpolicy="no-referrer" title="Sua opinião sobre o Sincronia no Google Formulários" hidden></iframe>
+  </dialog>
 </body>
 </html>
